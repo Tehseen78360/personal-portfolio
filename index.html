@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tehseen's personal portfolio showcasing mathematics, programming, machine learning and data science projects.">
+<title>Tehseen | Personal Portfolio</title>
+
+<style>
+:root {
+  --blue: #1769c2;
+  --dark: #12345a;
+  --light: #edf5ff;
+  --white: #ffffff;
+  --text: #34465c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: white;
+  box-shadow: 0 2px 12px #00000010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dark);
+  font-weight: bold;
+  font-size: 21px;
+}
+
+.initials {
+  background: var(--blue);
+  color: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 20px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 23px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+section {
+  padding: 75px 9%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #edf5ff, #ffffff);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.tag {
+  color: var(--blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+h1 {
+  color: var(--dark);
+  font-size: clamp(36px, 6vw, 58px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+h2 {
+  color: var(--dark);
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 12px 23px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px 8px 5px 0;
+}
+
+.btn:hover {
+  background: var(--dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.light {
+  background: var(--light);
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px #15375a12;
+  border: 1px solid #e5edf8;
+}
+
+.card p {
+  font-size: 15px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.skill {
+  background: #e4f0ff;
+  color: #1455a0;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+footer a {
+  color: #b8d8ff;
+}
+
+@media (max-width: 700px) {
+  nav {
+    padding: 14px 5%;
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 10px 17px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <span class="initials">TB</span>
+    TEHSEEN
+  </div>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <span class="tag">WELCOME TO MY PORTFOLIO</span>
+    <h1>Hello, I'm Tehseen.</h1>
+    <h2>Mathematics Student & Aspiring Data Scientist</h2>
+    <p>
+      I am passionate about mathematics, programming,
+      machine learning, data science and technology.
+      I enjoy learning new skills and creating practical projects.
+    </p>
+    <a href="#projects" class="btn">Explore My Projects</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p>
+      I am a BS Mathematics undergraduate at
+      Bahauddin Zakariya University, Multan.
+      My interests include programming, data analysis,
+      artificial intelligence and machine learning.
+      I am continuously developing my technical
+      and analytical skills through academic work
+      and practical projects.
+    </p>
+  </div>
+</section>
+
+<section class="light" id="education">
+  <div class="container">
+    <h2>My Education</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>BS Mathematics</h3>
+        <p>Bahauddin Zakariya University, Multan</p>
+        <p>Currently studying – 7th Semester</p>
+      </div>
+      <div class="card">
+        <h3>FSc Pre-Engineering</h3>
+        <p>Government Girls Higher Secondary School, Dajal</p>
+        <p>DG Khan Board</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>My Skills</h2>
+    <p>Some of the tools and technologies I am learning and using:</p>
+    <div class="skills">
+      <span class="skill">Python</span>
+      <span class="skill">Microsoft Excel</span>
+      <span class="skill">Microsoft Word</span>
+      <span class="skill">HTML</span>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">Random Forest Regression</span>
+      <span class="skill">Prompt Engineering</span>
+      <span class="skill">Data Analysis</span>
+      <span class="skill">AI Tools</span>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="projects">
+  <div class="container">
+    <h2>My Projects</h2>
+    <p>Some of my academic and practical projects.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>FMCG Inventory Price Prediction</h3>
+        <p>
+          An inventory management and price prediction
+          project for drinks, biscuits and grocery products
+          using Random Forest Regression.
+        </p>
+        <p><strong>Technology:</strong> Python, Machine Learning</p>
+      </div>
+
+      <div class="card">
+        <h3>Stochastic Electricity Demand Simulator</h3>
+        <p>
+          An academic digital artifact focused on
+          modelling electricity demand using
+          stochastic concepts.
+        </p>
+        <p><strong>Area:</strong> Stochastic Calculus</p>
+      </div>
+
+      <div class="card">
+        <h3>AI-Based Application</h3>
+        <p>
+          An application developed using Google AI Studio
+          as part of my learning in Generative AI.
+        </p>
+        <p><strong>Technology:</strong> Generative AI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <p>
+      Thank you for visiting my portfolio.
+      Connect with me through LinkedIn.
+    </p>
+    <br>
+    <a class="btn"
+       href="https://www.linkedin.com/in/tehseen-bibi-1a94852b8/"
+       target="_blank"
+       rel="noopener noreferrer">
+       Visit My LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tehseen | Personal Portfolio</p>
+  <p>Designed with passion for learning and technology.</p>
+</footer>
+
+</body>
+</html>
