@@ -1,374 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Tehseen's personal portfolio showcasing mathematics, programming, machine learning and data science projects.">
-<title>Tehseen | Personal Portfolio</title>
-
-<style>
-:root {
-  --blue: #1769c2;
-  --dark: #12345a;
-  --light: #edf5ff;
-  --white: #ffffff;
-  --text: #34465c;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--white);
-  color: var(--text);
-  line-height: 1.7;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 8%;
-  background: white;
-  box-shadow: 0 2px 12px #00000010;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--dark);
-  font-weight: bold;
-  font-size: 21px;
-}
-
-.initials {
-  background: var(--blue);
-  color: white;
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 20px;
-}
-
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 23px;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--dark);
-  font-size: 14px;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-section {
-  padding: 75px 9%;
-  scroll-margin-top: 65px;
-}
-
-.hero {
-  background: linear-gradient(120deg, #edf5ff, #ffffff);
-  min-height: 480px;
-  display: flex;
-  align-items: center;
-}
-
-.hero-content {
-  max-width: 760px;
-}
-
-.tag {
-  color: var(--blue);
-  font-weight: bold;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
-h1 {
-  color: var(--dark);
-  font-size: clamp(36px, 6vw, 58px);
-  line-height: 1.2;
-  margin: 18px 0;
-}
-
-h2 {
-  color: var(--dark);
-  font-size: 30px;
-  margin-bottom: 20px;
-}
-
-h3 {
-  color: var(--dark);
-  margin-bottom: 10px;
-}
-
-.hero p {
-  font-size: 18px;
-  max-width: 650px;
-  margin-bottom: 25px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 12px 23px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 5px 8px 5px 0;
-}
-
-.btn:hover {
-  background: var(--dark);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--blue);
-  border: 1px solid var(--blue);
-}
-
-.light {
-  background: var(--light);
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 25px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 18px #15375a12;
-  border: 1px solid #e5edf8;
-}
-
-.card p {
-  font-size: 15px;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.skill {
-  background: #e4f0ff;
-  color: #1455a0;
-  padding: 9px 17px;
-  border-radius: 30px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-footer {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-
-footer a {
-  color: #b8d8ff;
-}
-
-@media (max-width: 700px) {
-  nav {
-    padding: 14px 5%;
-    align-items: flex-start;
-    gap: 12px;
-    flex-direction: column;
-  }
-
-  nav ul {
-    flex-wrap: wrap;
-    gap: 10px 17px;
-  }
-
-  nav a {
-    font-size: 13px;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-
-  .hero {
-    min-height: 420px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tehseen BiBi — Mathematics student, aspiring data scientist and AI/ML enthusiast. Explore projects, applications and technical skills.">
+  <meta name="theme-color" content="#0b1224">
+  <title>Tehseen BiBi | Data Science & AI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1224;--panel:#111c33;--panel2:#15223d;--text:#edf3ff;--muted:#a7b4ca;--blue:#70a7ff;--cyan:#66e0d0;--line:rgba(180,202,240,.15);--shadow:0 20px 55px rgba(0,0,0,.22)}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 80% 0%,#1a3155 0,transparent 35%),var(--bg);color:var(--text);line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,18,36,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:700 21px "Space Grotesk";letter-spacing:-.6px}.brand span{color:var(--blue)}
+    .navlinks{display:flex;gap:25px;list-style:none;align-items:center}.navlinks a{font-size:13px;color:var(--muted);font-weight:600;transition:.2s}.navlinks a:hover{color:var(--blue)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:9px;font-size:18px}
+    section{padding:88px 0;scroll-margin-top:76px}
+    .hero{min-height:590px;display:flex;align-items:center;padding:95px 0 85px}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:55px}
+    .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+    h1{font-size:clamp(42px,6vw,70px);letter-spacing:-2.5px;margin:17px 0}
+    h1 span{color:var(--blue)}
+    .hero h2{font-size:clamp(19px,2.5vw,25px);color:#cbd9f1;font-weight:600;margin-bottom:18px}
+    .lead{color:var(--muted);font-size:17px;max-width:680px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid transparent;transition:.25s}
+    .primary{background:linear-gradient(135deg,#5d95f4,#76b5ff);color:#081326;box-shadow:0 9px 25px #5089ed33}
+    .primary:hover{transform:translateY(-3px);box-shadow:0 13px 30px #5089ed55}
+    .outline{border-color:var(--line);color:var(--text);background:#ffffff06}.outline:hover{border-color:var(--blue);color:var(--blue)}
+    .profile-mark{width:min(290px,70vw);aspect-ratio:1;border-radius:34px;margin:auto;display:grid;place-items:center;background:linear-gradient(145deg,#1d3761,#111b31);border:1px solid #82b4ff55;box-shadow:var(--shadow);position:relative;transform:rotate(3deg)}
+    .profile-mark:before{content:"";position:absolute;inset:15px;border:1px solid #83b7ff44;border-radius:25px}
+    .profile-mark strong{font:700 82px "Space Grotesk";color:var(--blue);transform:rotate(-3deg)}
+    .profile-caption{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+    .social-row{display:flex;gap:18px;margin-top:23px;color:var(--muted);font-size:13px;font-weight:600}.social-row a:hover{color:var(--cyan)}
+    .section-head{margin-bottom:32px}.section-head .eyebrow{margin-bottom:9px}.section-head h2{font-size:clamp(29px,4vw,39px);letter-spacing:-1px}.section-head p{color:var(--muted);margin-top:10px;max-width:700px}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+    .panel,.project{background:linear-gradient(145deg,#14213a,#101a2f);border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:var(--shadow)}
+    .panel p{color:var(--muted)}.facts{display:grid;gap:13px}.fact{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}.fact small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.fact strong{font-size:14px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .skill-card h3{font-size:16px;margin-bottom:8px}.skill-card p{font-size:13px;color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{background:#6fa7ff16;border:1px solid #6fa7ff30;color:#bcd5ff;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:600}
+    .timeline{border-left:2px solid #6fa7ff55;margin-left:8px;padding-left:24px}.timeline-item{position:relative;padding:0 0 12px}.timeline-item:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);left:-30px;top:8px;box-shadow:0 0 0 5px #66e0d01a}.timeline-item h3{font-size:17px}.timeline-item p{color:var(--muted);font-size:14px;margin-top:6px}
+    .project{display:flex;flex-direction:column;min-height:290px;transition:.25s}.project:hover{transform:translateY(-6px);border-color:#70a7ff66}.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.project-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#70a7ff18;color:var(--blue);font-size:21px}.project-type{font-size:10px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-weight:700}.project h3{font-size:19px;margin-bottom:10px}.project p{font-size:13px;color:var(--muted);margin-bottom:15px}.project .chips{margin:0 0 20px}.project .chip{font-size:10px;padding:5px 9px}.project-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}.project-links a{font-size:11px;font-weight:700;padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:#cfe0ff}.project-links a:hover{background:#70a7ff;color:#081326}
+    .callout{margin-top:20px;padding:16px 18px;border:1px solid #66e0d033;background:#66e0d00a;color:var(--muted);border-radius:12px;font-size:12px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-card{padding:23px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}.contact-card h3{font-size:17px;margin-bottom:7px}.contact-card p{color:var(--muted);font-size:13px}.contact-card a{color:var(--blue);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px;text-align:center}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero-grid{gap:35px}.profile-mark{width:210px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){nav{min-height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 5%;background:#0d172b;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.navlinks.open{display:flex}.hero{padding:70px 0;min-height:auto}.cards,.contact-grid{grid-template-columns:1fr}section{padding:65px 0}.lead{font-size:15px}.profile-mark{width:180px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
-
 <body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">TEHSEEN<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-<nav>
-  <div class="logo">
-    <span class="initials">TB</span>
-    TEHSEEN
-  </div>
-
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <span class="tag">WELCOME TO MY PORTFOLIO</span>
-    <h1>Hello, I'm Tehseen.</h1>
-    <h2>Mathematics Student & Aspiring Data Scientist</h2>
-    <p>
-      I am passionate about mathematics, programming,
-      machine learning, data science and technology.
-      I enjoy learning new skills and creating practical projects.
-    </p>
-    <a href="#projects" class="btn">Explore My Projects</a>
-    <a href="#contact" class="btn btn-outline">Contact Me</a>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <h2>About Me</h2>
-    <p>
-      I am a BS Mathematics undergraduate at
-      Bahauddin Zakariya University, Multan.
-      My interests include programming, data analysis,
-      artificial intelligence and machine learning.
-      I am continuously developing my technical
-      and analytical skills through academic work
-      and practical projects.
-    </p>
-  </div>
-</section>
-
-<section class="light" id="education">
-  <div class="container">
-    <h2>My Education</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>BS Mathematics</h3>
-        <p>Bahauddin Zakariya University, Multan</p>
-        <p>Currently studying – 7th Semester</p>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Mathematics · Data · Technology</div>
+        <h1>Hello, I'm <span>Tehseen BiBi.</span></h1>
+        <h2>Mathematics Student | Aspiring Data Scientist | AI &amp; ML Enthusiast</h2>
+        <p class="lead">I enjoy turning mathematical thinking and data into practical solutions. I explore Python, data analysis, machine learning and AI through hands-on academic and personal projects.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore My Projects ↗</a>
+          <a class="btn outline" href="https://www.linkedin.com/in/tehseen-bibi-1a94852b8/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/Tehseen78360" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/tehseen-bibi-1a94852b8/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>FSc Pre-Engineering</h3>
-        <p>Government Girls Higher Secondary School, Dajal</p>
-        <p>DG Khan Board</p>
+      <div>
+        <div class="profile-mark" aria-label="Tehseen BiBi initials"><strong>TB</strong></div>
+        <p class="profile-caption">A curious learner building with mathematics, data and AI.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="skills">
-  <div class="container">
-    <h2>My Skills</h2>
-    <p>Some of the tools and technologies I am learning and using:</p>
-    <div class="skills">
-      <span class="skill">Python</span>
-      <span class="skill">Microsoft Excel</span>
-      <span class="skill">Microsoft Word</span>
-      <span class="skill">HTML</span>
-      <span class="skill">Machine Learning</span>
-      <span class="skill">Random Forest Regression</span>
-      <span class="skill">Prompt Engineering</span>
-      <span class="skill">Data Analysis</span>
-      <span class="skill">AI Tools</span>
-    </div>
-  </div>
-</section>
-
-<section class="light" id="projects">
-  <div class="container">
-    <h2>My Projects</h2>
-    <p>Some of my academic and practical projects.</p>
-
-    <div class="cards">
-      <div class="card">
-        <h3>FMCG Inventory Price Prediction</h3>
-        <p>
-          An inventory management and price prediction
-          project for drinks, biscuits and grocery products
-          using Random Forest Regression.
-        </p>
-        <p><strong>Technology:</strong> Python, Machine Learning</p>
-      </div>
-
-      <div class="card">
-        <h3>Stochastic Electricity Demand Simulator</h3>
-        <p>
-          An academic digital artifact focused on
-          modelling electricity demand using
-          stochastic concepts.
-        </p>
-        <p><strong>Area:</strong> Stochastic Calculus</p>
-      </div>
-
-      <div class="card">
-        <h3>AI-Based Application</h3>
-        <p>
-          An application developed using Google AI Studio
-          as part of my learning in Generative AI.
-        </p>
-        <p><strong>Technology:</strong> Generative AI</p>
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2><p>Academic foundations with a growing focus on practical technology and analytical problem-solving.</p></div>
+      <div class="about-grid">
+        <article class="panel"><p>I am a BS Mathematics student at Bahauddin Zakariya University, Multan. My academic background has strengthened my logical reasoning and analytical thinking. I am developing my skills in Python, data analysis, machine learning and artificial intelligence by working on projects and exploring real-world applications. I am interested in opportunities where I can keep learning and contribute to meaningful data-driven work.</p></article>
+        <div class="facts">
+          <div class="fact"><small>Academic focus</small><strong>BS Mathematics</strong></div>
+          <div class="fact"><small>University</small><strong>Bahauddin Zakariya University, Multan</strong></div>
+          <div class="fact"><small>Career interests</small><strong>Data Science · AI · Machine Learning</strong></div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="container">
-    <h2>Contact Me</h2>
-    <p>
-      Thank you for visiting my portfolio.
-      Connect with me through LinkedIn.
-    </p>
-    <br>
-    <a class="btn"
-       href="https://www.linkedin.com/in/tehseen-bibi-1a94852b8/"
-       target="_blank"
-       rel="noopener noreferrer">
-       Visit My LinkedIn
-    </a>
-  </div>
-</section>
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Academic background</div><h2>Education</h2></div>
+      <div class="cards">
+        <article class="panel"><h3>BS Mathematics</h3><p>Bahauddin Zakariya University, Multan</p><p style="margin-top:8px">Currently studying — 7th Semester</p></article>
+        <article class="panel"><h3>FSc Pre-Engineering</h3><p>Government Girls Higher Secondary School, Dajal</p><p style="margin-top:8px">DG Khan Board</p></article>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  <p>© 2026 Tehseen | Personal Portfolio</p>
-  <p>Designed with passion for learning and technology.</p>
-</footer>
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Tools &amp; capabilities</div><h2>Technical Skills</h2><p>Technologies and tools I have explored through coursework and practical projects.</p></div>
+      <div class="cards">
+        <article class="panel skill-card"><h3>Programming &amp; Web</h3><p>Writing code and building simple web experiences.</p><div class="chips"><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span></div></article>
+        <article class="panel skill-card"><h3>Data &amp; Machine Learning</h3><p>Working with data and introductory predictive modelling.</p><div class="chips"><span class="chip">Data Analysis</span><span class="chip">Pandas</span><span class="chip">Machine Learning</span><span class="chip">Random Forest</span><span class="chip">Linear Regression</span></div></article>
+        <article class="panel skill-card"><h3>Productivity &amp; AI</h3><p>Using digital tools to support learning and project development.</p><div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">Microsoft Word</span><span class="chip">Prompt Engineering</span><span class="chip">Generative AI</span></div></article>
+      </div>
+    </div>
+  </section>
 
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Professional learning</div><h2>Internship Experience</h2></div>
+      <div class="panel">
+        <div class="timeline">
+          <div class="timeline-item"><h3>Bank Internship</h3><p>Completed an internship at a bank, gaining exposure to a professional workplace and banking operations. Add the bank name, dates and your specific responsibilities here when you are ready to publish them.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects &amp; Applications</h2><p>A selection of academic projects, practical dashboards and AI-powered applications.</p></div>
+      <div class="cards">
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🎓</span><span class="project-type">Machine Learning</span></div>
+          <h3>Student Academic Performance Prediction</h3>
+          <p>A project exploring prediction of students' final grades and pass/fail outcomes using educational data and machine learning.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span></div>
+          <div class="project-links"><a href="https://github.com/Tehseen78360/student-performance-prediction" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🏠</span><span class="project-type">Regression</span></div>
+          <h3>House Price Prediction</h3>
+          <p>A machine learning project focused on estimating house prices from housing-related features using regression techniques.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Regression</span></div>
+          <div class="project-links"><a href="https://github.com/Tehseen78360/Predicting-House-Prices" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">📦</span><span class="project-type">Dashboard</span></div>
+          <h3>FMCG Inventory &amp; Price Dashboard</h3>
+          <p>An interactive dashboard concept for viewing product prices, sales, stock levels and illustrative price estimates.</p>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Chart.js</span></div>
+          <div class="project-links">
+            <a href="fmcg_inventory_price_prediction_dashboard.html" target="_blank" rel="noopener">Open Dashboard ↗</a>
+            <a href="fmcg_inventory_price_prediction_dashboard.html" download>Download HTML ↓</a>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🌦️</span><span class="project-type">AI Application</span></div>
+          <h3>Weather Application</h3>
+          <p>A weather application created with Google AI Studio, exploring an AI-assisted app-building workflow and weather information.</p>
+          <div class="chips"><span class="chip">Google AI Studio</span><span class="chip">API Integration</span></div>
+          <div class="project-links"><a href="https://aistudio.google.com/apps/053822e6-39a9-46f8-b036-4591c4bb1a7a?showPreview=true" target="_blank" rel="noopener">Open Application ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🤖</span><span class="project-type">AI Chatbot</span></div>
+          <h3>AI Tutor Chatbot</h3>
+          <p>An AI chatbot workflow built with Zapier to support interactive learning and question-based assistance.</p>
+          <div class="chips"><span class="chip">Zapier</span><span class="chip">AI</span><span class="chip">Chatbot</span></div>
+          <div class="project-links"><a href="https://zapier.com/app/chatbots/cmwx5dm9n01q60n4jfwyj9891?tab=instructions" target="_blank" rel="noopener">Open Zapier Project ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🧪</span><span class="project-type">Live Demo</span></div>
+          <h3>Gradio Application</h3>
+          <p>An interactive application published using Gradio. Open the live demo to explore the interface.</p>
+          <div class="chips"><span class="chip">Gradio</span><span class="chip">Python</span></div>
+          <div class="project-links"><a href="https://10666c2ab374e92db6.gradio.live" target="_blank" rel="noopener">Open Live Demo ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-icon">🌐</span><span class="project-type">Web Development</span></div>
+          <h3>Department Website</h3>
+          <p>A website project created for an academic department.</p>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">Web Development</span></div>
+          <div class="project-links"><a href="https://github.com/Tehseen78360/DeptWebsite_BSM-23-35-TehseenBiBi" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </article>
+      </div>
+      <div class="callout"><strong>FMCG dashboard note:</strong> The current standalone dashboard displays illustrative sample data and a demo estimate; it is not connected to a trained machine-learning model. To enable the local dashboard and download buttons, upload your HTML file to the root of this same GitHub repository using the exact filename <code>fmcg_inventory_price_prediction_dashboard.html</code>.</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact &amp; Profiles</h2><p>Thank you for visiting my portfolio. Feel free to explore my work or connect with me.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>GitHub</h3><p>Explore my repositories and project code.</p><a href="https://github.com/Tehseen78360" target="_blank" rel="noopener">github.com/Tehseen78360 ↗</a></div>
+        <div class="contact-card"><h3>LinkedIn</h3><p>Connect with me for professional networking and opportunities.</p><a href="https://www.linkedin.com/in/tehseen-bibi-1a94852b8/" target="_blank" rel="noopener">View LinkedIn Profile ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Tehseen BiBi · Built with curiosity and a passion for learning.</div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+  document.querySelectorAll('.panel,.project,.section-head').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
+</script>
 </body>
 </html>
