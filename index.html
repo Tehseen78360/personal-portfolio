@@ -55,6 +55,36 @@
     @media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero-grid{gap:35px}.profile-mark{width:210px}.cards{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){nav{min-height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 5%;background:#0d172b;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:14px}.navlinks.open{display:flex}.hero{padding:70px 0;min-height:auto}.cards,.contact-grid{grid-template-columns:1fr}section{padding:65px 0}.lead{font-size:15px}.profile-mark{width:180px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+    /* Interactive MATH 461 laboratory */
+    .lab-intro,.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:18px 0}
+    .lab-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .lab-field{display:flex;flex-direction:column;gap:7px}
+    .lab-field label{font-size:12px;color:#cbd9f1;font-weight:700}
+    .lab-field select,.lab-field input{padding:11px;border-radius:9px;border:1px solid var(--line);background:#0c172b;color:var(--text);font:inherit;font-size:13px;min-width:0}
+    .lab-card{padding:21px;border:1px solid var(--line);border-radius:15px;background:#ffffff05;min-width:0}
+    .lab-card h3{font-size:16px;margin-bottom:9px}.lab-card p,.lab-card li{font-size:12px;color:var(--muted)}
+    .lab-card ul{padding-left:18px;margin-top:9px}.lab-card li{margin:6px 0}
+    .lab-results{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0}
+    .lab-metric{padding:15px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+    .lab-metric small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+    .lab-metric strong{display:block;color:var(--cyan);font:700 22px "Space Grotesk";margin-top:5px}
+    .lab-note{padding:17px;border:1px solid #66e0d033;background:#66e0d00a;border-radius:13px;color:var(--muted);font-size:12px}
+    .lab-note strong{color:var(--cyan)}
+    .lab-formula{padding:13px;margin-top:12px;background:#070f1f;border:1px solid var(--line);border-radius:9px;color:#bcd5ff;font:12px monospace;overflow-wrap:anywhere}
+    .lab-chart{height:250px;margin-top:12px}.lab-chart canvas{width:100%;height:100%;display:block}
+    .lab-status,.lab-small{font-size:11px;color:var(--muted);margin-top:12px}
+    .lab-table-wrap{overflow-x:auto;margin-top:12px}.lab-table{width:100%;border-collapse:collapse;font-size:11px}
+    .lab-table th,.lab-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left;color:var(--muted)}
+    .lab-table th{color:#cbd9f1}
+    .lab-whatif{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}
+    .lab-whatif .lab-field{flex:1;min-width:110px}.lab-output{color:var(--cyan);font-size:13px;font-weight:700;margin-top:13px;min-height:24px}
+    .lab-matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .lab-matrix div{padding:11px;background:#0c172b;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px}
+    .lab-matrix strong{display:block;color:var(--text);font-size:18px}
+    @media(max-width:850px){.lab-intro,.lab-grid{grid-template-columns:1fr}.lab-controls{grid-template-columns:1fr 1fr}.lab-results{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.lab-controls{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -64,7 +94,7 @@
     <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
     <ul class="navlinks" id="navLinks">
       <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
-      <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#ml-lab">ML Lab</a></li><li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -200,6 +230,74 @@
     </div>
   </section>
 
+
+  <section id="ml-lab">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">MATH 461 · Fundamentals of Machine Learning</div>
+        <h2>Interactive Machine Learning Laboratory</h2>
+        <p>This is one section of my wider portfolio. It demonstrates how mathematical ideas are used to train, test and evaluate machine-learning models.</p>
+      </div>
+      <div class="lab-intro">
+        <div class="panel">
+          <h3>Explore machine learning in practice</h3>
+          <p style="color:var(--muted);font-size:13px;margin-top:9px">Choose a task, train an algorithm implemented in JavaScript, inspect a visualization, compare the result with a baseline and try a new prediction.</p>
+          <div class="chips"><span class="chip">Data understanding</span><span class="chip">Training & testing</span><span class="chip">Mathematical models</span><span class="chip">Evaluation</span></div>
+        </div>
+        <div class="lab-note"><strong>How to use this lab</strong><br>1. Select regression or classification.<br>2. Choose a train/test split and dataset.<br>3. Click Train Model.<br>4. Review the metrics and try a what-if prediction.</div>
+      </div>
+      <div class="panel">
+        <h3>1. Experiment settings</h3>
+        <div class="lab-controls">
+          <div class="lab-field"><label for="mlTask">Learning task</label><select id="mlTask"><option value="reg">Regression — predict a number</option><option value="class">Classification — predict a class</option></select></div>
+          <div class="lab-field"><label for="mlSplit">Training data</label><select id="mlSplit"><option value="70">70% train / 30% test</option><option value="80" selected>80% train / 20% test</option><option value="90">90% train / 10% test</option></select></div>
+          <div class="lab-field"><label for="mlData">Dataset</label><select id="mlData"><option value="1">Dataset A</option><option value="2">Dataset B</option><option value="3">Dataset C</option></select></div>
+        </div>
+        <button class="btn primary" id="mlTrain" type="button">Train Model ↗</button>
+        <button class="btn outline" id="mlReset" type="button">Reset</button>
+        <div class="lab-status" id="mlStatus" aria-live="polite">Ready. Train a model to begin.</div>
+      </div>
+      <div class="lab-results">
+        <div class="lab-metric"><small>Training rows</small><strong id="mlTrainN">—</strong></div>
+        <div class="lab-metric"><small>Test rows</small><strong id="mlTestN">—</strong></div>
+        <div class="lab-metric"><small>Model test score</small><strong id="mlScore">—</strong></div>
+        <div class="lab-metric"><small>Baseline score</small><strong id="mlBase">—</strong></div>
+      </div>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <h3>2. Data exploration & visualization</h3>
+          <p id="mlDataInfo">Generated sample data is used so the lab runs directly in this webpage.</p>
+          <div class="lab-chart"><canvas id="mlCanvas" aria-label="Machine learning data visualization"></canvas></div>
+          <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>Row</th><th>Input feature(s)</th><th>Target</th><th>Set</th></tr></thead><tbody id="mlRows"><tr><td colspan="4">Train the model to see sample observations.</td></tr></tbody></table></div>
+        </article>
+        <article class="lab-card">
+          <h3>3. Mathematical foundation</h3>
+          <p id="mlMath">Select a task and train the model to see its mathematical objective.</p>
+          <div class="lab-formula" id="mlFormula">Linear regression: ŷ = β₀ + β₁x</div>
+          <p class="lab-small"><b>Training:</b> model parameters are estimated using the training observations.</p>
+          <p class="lab-small"><b>Testing:</b> the held-out test observations are used to estimate how well the model generalizes to unseen data.</p>
+        </article>
+        <article class="lab-card">
+          <h3>4. Model evaluation & validation</h3>
+          <p id="mlEvaluation">Evaluation metrics will appear after training.</p>
+          <div class="lab-matrix" id="mlMatrix" style="display:none"></div>
+          <p class="lab-small" id="mlMetricGuide">Regression metrics: RMSE, MAE and R². Classification metrics: accuracy, precision, recall and F1.</p>
+        </article>
+        <article class="lab-card">
+          <h3>5. What-if prediction</h3>
+          <p id="mlWhatHelp">Train the model first, then enter a new input value.</p>
+          <div class="lab-whatif" id="mlWhatControls"><div class="lab-field"><label for="mlX">Feature x</label><input id="mlX" type="number" value="25" step="any"></div><button class="btn primary" id="mlPredict" type="button">Predict</button></div>
+          <div class="lab-output" id="mlOutput" aria-live="polite">Your prediction will appear here.</div>
+          <p class="lab-small">A prediction is an estimate, not a guarantee. Avoid using this teaching demo for real decisions.</p>
+        </article>
+      </div>
+      <div class="lab-grid">
+        <article class="lab-card"><h3>6. Scientific validation</h3><ul><li>Training and test observations are separated.</li><li>Metrics are calculated on the held-out test data.</li><li>A simple baseline provides a reference for model performance.</li><li>Changing the dataset and split lets you examine result sensitivity.</li></ul></article>
+        <article class="lab-card"><h3>7. Real-world applications & limitations</h3><p>Regression is used in problems such as estimating prices or demand. Classification can help categorize outcomes, for example predicting a pass/fail label from suitable educational data.</p><p class="lab-small">This laboratory uses generated sample data for learning and demonstration. It is not a deployed decision-support system. Real applications require suitable real data, careful validation, fairness checks and human oversight.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact &amp; Profiles</h2><p>Thank you for visiting my portfolio. Feel free to explore my work or connect with me.</p></div>
@@ -212,6 +310,112 @@
 </main>
 <footer><div class="wrap">© <span id="year"></span> Tehseen BiBi · Built with curiosity and a passion for learning.</div></footer>
 <script>
+
+  // Interactive MATH 461 lab. Both algorithms below are implemented in JavaScript.
+  (function(){
+    const el=id=>document.getElementById(id);
+    let state=null,kind='reg';
+    function dataFor(k,v){
+      const a=[];
+      for(let i=0;i<72;i++){
+        if(k==='reg'){
+          const x=i*.72+(v-1)*1.8, noise=Math.sin((i+1)*(v+1)*1.71)*3.2+Math.cos(i*.47)*1.4;
+          a.push({x,y:(v===1?2.25:v===2?1.55:2.8)*x+(v===2?12:5)+noise,i});
+        }else{
+          const x1=((i*17+v*11)%71)/10-3.5,x2=((i*29+v*7)%67)/10-3.3;
+          a.push({x1,x2,y:.85*x1-.62*x2+Math.sin(i*1.7)*.24>0?1:0,i});
+        }
+      }return a;
+    }
+    function splitData(a,p){
+      const s=a.slice().sort((x,y)=>((x.i*37+13)%101)-((y.i*37+13)%101)),n=Math.floor(s.length*p/100);
+      return {tr:s.slice(0,n),te:s.slice(n)};
+    }
+    function regression(a){
+      const mx=a.reduce((s,r)=>s+r.x,0)/a.length,my=a.reduce((s,r)=>s+r.y,0)/a.length;
+      let num=0,den=0;a.forEach(r=>{num+=(r.x-mx)*(r.y-my);den+=(r.x-mx)**2;});
+      const b1=den?num/den:0,b0=my-b1*mx;return {predict:x=>b0+b1*x,b0,b1};
+    }
+    function logistic(a){
+      const m1=a.reduce((s,r)=>s+r.x1,0)/a.length,m2=a.reduce((s,r)=>s+r.x2,0)/a.length;
+      const d1=Math.sqrt(a.reduce((s,r)=>s+(r.x1-m1)**2,0)/a.length)||1,d2=Math.sqrt(a.reduce((s,r)=>s+(r.x2-m2)**2,0)/a.length)||1;
+      const z=a.map(r=>({a:(r.x1-m1)/d1,b:(r.x2-m2)/d2,y:r.y}));
+      let b0=0,b1=0,b2=0;
+      for(let t=0;t<1800;t++){let g0=0,g1=0,g2=0;z.forEach(r=>{const p=1/(1+Math.exp(-Math.max(-30,Math.min(30,b0+b1*r.a+b2*r.b)))),e=p-r.y;g0+=e;g1+=e*r.a;g2+=e*r.b;});b0-=.18*g0/z.length;b1-=.18*g1/z.length;b2-=.18*g2/z.length;}
+      const prob=(x,y)=>1/(1+Math.exp(-Math.max(-30,Math.min(30,b0+b1*(x-m1)/d1+b2*(y-m2)/d2))));
+      return {prob,predict:(x,y)=>prob(x,y)>=.5?1:0};
+    }
+    const f=n=>Number.isFinite(n)?n.toFixed(3):'—';
+    function chart(a,model){
+      const c=el('mlCanvas'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+      c.width=Math.max(300,r.width*d);c.height=Math.max(180,r.height*d);ctx.scale(d,d);
+      const w=r.width,h=r.height,p={l:38,r:10,t:15,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b;
+      ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba(180,202,240,.17)';
+      for(let j=0;j<5;j++){ctx.beginPath();ctx.moveTo(p.l,p.t+j*ch/4);ctx.lineTo(w-p.r,p.t+j*ch/4);ctx.stroke();}
+      if(kind==='reg'){
+        const xmin=Math.min(...a.map(q=>q.x)),xmax=Math.max(...a.map(q=>q.x)),ymin=Math.min(...a.map(q=>q.y))-5,ymax=Math.max(...a.map(q=>q.y))+5;
+        const X=x=>p.l+(x-xmin)/(xmax-xmin||1)*cw,Y=y=>p.t+ch-(y-ymin)/(ymax-ymin||1)*ch;
+        ctx.fillStyle='#70a7ff';a.forEach(q=>{ctx.beginPath();ctx.arc(X(q.x),Y(q.y),3,0,7);ctx.fill();});
+        if(model){ctx.strokeStyle='#66e0d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(xmin),Y(model.predict(xmin)));ctx.lineTo(X(xmax),Y(model.predict(xmax)));ctx.stroke();}
+        ctx.fillStyle='#a7b4ca';ctx.fillText('Input feature x',w/2-30,h-5);
+      }else{
+        const X=x=>p.l+(x+4)/8*cw,Y=y=>p.t+ch-(y+4)/8*ch;
+        a.forEach(q=>{ctx.fillStyle=q.y?'#66e0d0':'#70a7ff';ctx.beginPath();ctx.arc(X(q.x1),Y(q.x2),4,0,7);ctx.fill();});
+        ctx.fillStyle='#a7b4ca';ctx.fillText('Feature 1',w/2-20,h-5);
+      }
+    }
+    function train(){
+      kind=el('mlTask').value;const all=dataFor(kind,+el('mlData').value),parts=splitData(all,+el('mlSplit').value);
+      const m=kind==='reg'?regression(parts.tr):logistic(parts.tr);state={m,all,...parts};
+      el('mlTrainN').textContent=parts.tr.length;el('mlTestN').textContent=parts.te.length;
+      if(kind==='reg'){
+        const mean=parts.tr.reduce((s,r)=>s+r.y,0)/parts.tr.length,err=parts.te.map(r=>r.y-m.predict(r.x)),base=parts.te.map(r=>r.y-mean);
+        const rmse=Math.sqrt(err.reduce((s,e)=>s+e*e,0)/err.length),mae=err.reduce((s,e)=>s+Math.abs(e),0)/err.length;
+        const tm=parts.te.reduce((s,r)=>s+r.y,0)/parts.te.length,ss=parts.te.reduce((s,r)=>s+(r.y-tm)**2,0),r2=ss?1-err.reduce((s,e)=>s+e*e,0)/ss:0;
+        const brmse=Math.sqrt(base.reduce((s,e)=>s+e*e,0)/base.length);
+        el('mlScore').textContent=f(rmse);el('mlBase').textContent=f(brmse);
+        el('mlMath').textContent='Simple linear regression estimates an intercept and slope by minimizing the sum of squared residuals on the training data.';
+        el('mlFormula').textContent='ŷ = β₀ + β₁x     |     minimize Σ(yᵢ − ŷᵢ)²';
+        el('mlEvaluation').textContent=`Held-out test: RMSE ${f(rmse)}, MAE ${f(mae)}, R² ${f(r2)}. The baseline predicts the training-set mean.`;
+        el('mlMatrix').style.display='none';el('mlMetricGuide').textContent='RMSE and MAE are error measures (lower is better). R² compares predictions with a constant-mean reference and may be negative.';
+        el('mlDataInfo').textContent='Generated one-feature regression data with a numerical target, a designed trend and added variation.';
+        el('mlWhatHelp').textContent='Enter a new x value to estimate its numerical target.';
+        el('mlWhatControls').innerHTML='<div class="lab-field"><label for="mlX">Feature x</label><input id="mlX" type="number" value="25" step="any"></div><button class="btn primary" id="mlPredict" type="button">Predict</button>';
+      }else{
+        let tp=0,tn=0,fp=0,fn=0;parts.te.forEach(r=>{const p=m.predict(r.x1,r.x2);if(p===1&&r.y===1)tp++;else if(p===0&&r.y===0)tn++;else if(p===1)fp++;else fn++;});
+        const acc=(tp+tn)/parts.te.length,pre=tp/(tp+fp||1),rec=tp/(tp+fn||1),f1=2*pre*rec/(pre+rec||1),major=parts.tr.reduce((s,r)=>s+r.y,0)>=parts.tr.length/2?1:0,base=parts.te.filter(r=>r.y===major).length/parts.te.length;
+        el('mlScore').textContent=(acc*100).toFixed(1)+'%';el('mlBase').textContent=(base*100).toFixed(1)+'%';
+        el('mlMath').textContent='Logistic regression uses a sigmoid function to convert a weighted sum of standardized input features into a probability for class 1.';
+        el('mlFormula').textContent='P(y=1|x) = 1 / (1 + e⁻ᶻ),   z = β₀ + β₁x₁ + β₂x₂';
+        el('mlEvaluation').textContent=`Held-out test: Accuracy ${f(acc)}, Precision ${f(pre)}, Recall ${f(rec)}, F1 ${f(f1)}. Classification threshold = 0.50.`;
+        el('mlMatrix').style.display='grid';el('mlMatrix').innerHTML=`<div><strong>${tp}</strong>True positive</div><div><strong>${fp}</strong>False positive</div><div><strong>${fn}</strong>False negative</div><div><strong>${tn}</strong>True negative</div>`;
+        el('mlMetricGuide').textContent='Accuracy is the share of correct predictions. Precision measures correctness among predicted positives; recall measures positives found; F1 balances precision and recall.';
+        el('mlDataInfo').textContent='Generated two-feature binary classification data. Each observation has two numerical features and a target class of 0 or 1.';
+        el('mlWhatHelp').textContent='Enter two feature values to obtain a predicted class and estimated probability of class 1.';
+        el('mlWhatControls').innerHTML='<div class="lab-field"><label for="mlX">Feature 1</label><input id="mlX" type="number" value="1" step="any"></div><div class="lab-field"><label for="mlY">Feature 2</label><input id="mlY" type="number" value="0" step="any"></div><button class="btn primary" id="mlPredict" type="button">Predict</button>';
+      }
+      el('mlRows').innerHTML=all.slice(0,9).map(r=>`<tr><td>${r.i+1}</td><td>${kind==='reg'?f(r.x):f(r.x1)+', '+f(r.x2)}</td><td>${kind==='reg'?f(r.y):r.y}</td><td>${parts.tr.some(t=>t.i===r.i)?'Train':'Test'}</td></tr>`).join('');
+      chart(all,m);el('mlStatus').textContent='Model trained. Metrics are calculated using held-out test observations.';
+      el('mlPredict').addEventListener('click',predict);predict();
+    }
+    function predict(){
+      if(!state)return;const x=Number(el('mlX').value);
+      if(kind==='reg'){el('mlOutput').textContent='Estimated target: '+f(state.m.predict(x));}
+      else{const y=Number(el('mlY').value),p=state.m.prob(x,y);el('mlOutput').textContent=`Predicted class: ${p>=.5?1:0} · Probability of class 1: ${(p*100).toFixed(1)}%`;}
+    }
+    function reset(){
+      state=null;['mlTrainN','mlTestN','mlScore','mlBase'].forEach(id=>el(id).textContent='—');
+      el('mlStatus').textContent='Reset. Choose settings and train a model.';el('mlEvaluation').textContent='Evaluation metrics will appear after training.';
+      el('mlRows').innerHTML='<tr><td colspan="4">Train the model to see sample observations.</td></tr>';el('mlOutput').textContent='Your prediction will appear here.';
+      el('mlMatrix').style.display='none';const c=el('mlCanvas').getContext('2d');c.clearRect(0,0,el('mlCanvas').width,el('mlCanvas').height);
+    }
+    el('mlTrain').addEventListener('click',train);el('mlReset').addEventListener('click',reset);
+    el('mlTask').addEventListener('change',reset);
+    el('mlSplit').addEventListener('change',()=>{if(state)train();});
+    el('mlData').addEventListener('change',()=>{if(state)train();});
+    window.addEventListener('resize',()=>{if(state)chart(state.all,state.m);});
+  })();
+
   const menuBtn=document.getElementById('menuBtn');
   const navLinks=document.getElementById('navLinks');
   menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
