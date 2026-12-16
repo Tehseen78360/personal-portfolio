@@ -85,6 +85,38 @@
     @media(max-width:850px){.lab-intro,.lab-grid{grid-template-columns:1fr}.lab-controls{grid-template-columns:1fr 1fr}.lab-results{grid-template-columns:1fr 1fr}}
     @media(max-width:520px){.lab-controls{grid-template-columns:1fr}}
 
+
+    /* Added: ten machine-learning digital artifacts */
+    .artifact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+    .algorithm-artifact{padding:20px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14213a,#101a2f);min-width:0}
+    .algorithm-artifact .artifact-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#70a7ff18;color:var(--cyan);font-weight:700;font-size:12px;margin-bottom:12px}
+    .algorithm-artifact h3{font-size:17px;margin-bottom:8px}
+    .algorithm-artifact p{font-size:12px;color:var(--muted);margin-bottom:10px}
+    .algorithm-artifact .artifact-label{font-size:10px;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+    .algorithm-artifact .lab-formula{margin-top:8px}
+    @media(max-width:620px){.artifact-grid{grid-template-columns:1fr}}
+
+
+    .artifact-details{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+    .artifact-details summary{cursor:pointer;color:#bcd5ff;font-size:12px;font-weight:700;list-style:none}
+    .artifact-details summary::-webkit-details-marker{display:none}
+    .artifact-details summary:after{content:"＋";float:right;color:var(--cyan)}
+    .artifact-details[open] summary:after{content:"−"}
+    .artifact-details ul{padding-left:18px;margin:10px 0}
+    .artifact-details li{font-size:12px;color:var(--muted);margin:6px 0}
+    .artifact-details p{margin-top:9px}
+
+
+    /* Interactive model workbench */
+    .model-workbench{margin:24px 0 30px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#172641,#101a2d)}
+    .model-workbench h3{font-size:21px;margin-bottom:7px}.model-workbench .wb-lead{color:var(--muted);font-size:13px;margin-bottom:17px}
+    .wb-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+    .wb-field label{display:block;font-size:11px;color:#bcd5ff;font-weight:700;margin-bottom:6px}.wb-field select,.wb-field input{width:100%;min-width:0;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0b1425;color:var(--text);font:inherit}
+    .wb-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.wb-btn{border:0;border-radius:9px;padding:11px 16px;background:var(--accent,#4b8df8);color:white;font-weight:700;cursor:pointer}.wb-btn.secondary{background:#253958;border:1px solid var(--line)}
+    .wb-results{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:17px}.wb-panel{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0c1729;min-width:0}.wb-panel h4{font-size:13px;margin-bottom:10px}.wb-chart{width:100%;height:260px;display:block;background:#091222;border-radius:8px}.wb-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wb-metric{padding:10px;border-radius:9px;background:#14233b}.wb-metric span{display:block;color:var(--muted);font-size:10px}.wb-metric strong{display:block;font-size:18px;margin-top:4px}.wb-predict{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.wb-output{grid-column:1/-1;padding:11px;border:1px solid #31527a;border-radius:9px;color:#d8e8ff;font-size:13px;min-height:44px}.wb-status{font-size:11px;color:var(--muted);margin-top:10px}.wb-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+    @media(max-width:700px){.wb-controls{grid-template-columns:1fr 1fr}.wb-results{grid-template-columns:1fr}}
+    @media(max-width:450px){.wb-controls{grid-template-columns:1fr}.wb-predict{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -94,7 +126,7 @@
     <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
     <ul class="navlinks" id="navLinks">
       <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
-      <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#ml-lab">ML Lab</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#ml-lab">ML Lab</a></li><li><a href="#artifacts">Artifacts</a></li><li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -117,7 +149,7 @@
         </div>
       </div>
       <div>
-        <div class="profile-mark" aria-label="Tehseen BiBi initials"><strong>TB</strong></div>
+        <div class="profile-mark" aria-label="Tehseen BiBi initials"><strong>T</strong></div>
         <p class="profile-caption">A curious learner building with mathematics, data and AI.</p>
       </div>
     </div>
@@ -192,31 +224,28 @@
           <h3>FMCG Inventory &amp; Price Dashboard</h3>
           <p>An interactive dashboard concept for viewing product prices, sales, stock levels and illustrative price estimates.</p>
           <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Chart.js</span></div>
-          <div class="project-links">
-            <a href="fmcg_inventory_price_prediction_dashboard.html" target="_blank" rel="noopener">Open Dashboard ↗</a>
-            <a href="fmcg_inventory_price_prediction_dashboard.html" download>Download HTML ↓</a>
-          </div>
+
         </article>
         <article class="project">
           <div class="project-top"><span class="project-icon">🌦️</span><span class="project-type">AI Application</span></div>
           <h3>Weather Application</h3>
           <p>A weather application created with Google AI Studio, exploring an AI-assisted app-building workflow and weather information.</p>
           <div class="chips"><span class="chip">Google AI Studio</span><span class="chip">API Integration</span></div>
-          <div class="project-links"><a href="https://tehseen78360.github.io/weather-forecast-website/" target="_blank" rel="noopener">Open Application ↗</a></div>
+          <div class="project-links"><a href="https://github.com/Tehseen78360/Weather-website-" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
         </article>
         <article class="project">
           <div class="project-top"><span class="project-icon">🤖</span><span class="project-type">AI Chatbot</span></div>
           <h3>AI Tutor Chatbot</h3>
           <p>An AI chatbot workflow built with Zapier to support interactive learning and question-based assistance.</p>
           <div class="chips"><span class="chip">Zapier</span><span class="chip">AI</span><span class="chip">Chatbot</span></div>
-          <div class="project-links"><a href="https://zapier.com/app/chatbots/cmwx5dm9n01q60n4jfwyj9891?tab=instructions" target="_blank" rel="noopener">Open Zapier Project ↗</a></div>
+
         </article>
         <article class="project">
           <div class="project-top"><span class="project-icon">🧪</span><span class="project-type">Live Demo</span></div>
           <h3>Gradio Application</h3>
           <p>An interactive application published using Gradio. Open the live demo to explore the interface.</p>
           <div class="chips"><span class="chip">Gradio</span><span class="chip">Python</span></div>
-          <div class="project-links"><a href="https://10666c2ab374e92db6.gradio.live" target="_blank" rel="noopener">Open Live Demo ↗</a></div>
+
         </article>
         <article class="project">
           <div class="project-top"><span class="project-icon">🌐</span><span class="project-type">Web Development</span></div>
@@ -226,7 +255,6 @@
           <div class="project-links"><a href="https://github.com/Tehseen78360/DeptWebsite_BSM-23-35-TehseenBiBi" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
         </article>
       </div>
-      <div class="callout"><strong>FMCG dashboard note:</strong> The current standalone dashboard displays illustrative sample data and a demo estimate; it is not connected to a trained machine-learning model. To enable the local dashboard and download buttons, upload your HTML file to the root of this same GitHub repository using the exact filename <code>fmcg_inventory_price_prediction_dashboard.html</code>.</div>
     </div>
   </section>
 
@@ -296,6 +324,129 @@
         <article class="lab-card"><h3>7. Real-world applications & limitations</h3><p>Regression is used in problems such as estimating prices or demand. Classification can help categorize outcomes, for example predicting a pass/fail label from suitable educational data.</p><p class="lab-small">This laboratory uses generated sample data for learning and demonstration. It is not a deployed decision-support system. Real applications require suitable real data, careful validation, fairness checks and human oversight.</p></article>
       </div>
     </div>
+
+  </section>
+
+  <section id="artifacts">
+    <div class="wrap">
+      <!-- Ten detailed machine-learning digital artifacts. -->
+      <div class="section-head">
+        <div class="eyebrow">Machine learning concepts · Interactive study resources</div>
+        <h2>Ten Machine Learning Algorithm Artifacts</h2>
+        <p>Ten compact digital learning artifacts explaining popular machine-learning algorithms, their core ideas, mathematical foundations and practical applications.</p>
+      </div>
+
+      <div class="model-workbench" id="modelWorkbench">
+        <h3>🧪 Interactive Machine Learning Model Lab</h3>
+        <p class="wb-lead">Select an algorithm, train it on a generated demonstration dataset, inspect its test results, and make a prediction with your own feature values. Everything runs in this browser; no server or Python installation is required.</p>
+        <div class="wb-controls">
+          <div class="wb-field"><label for="wbModel">Choose machine-learning model</label><select id="wbModel">
+            <option value="linear">1. Linear Regression</option><option value="logistic">2. Logistic Regression</option><option value="tree">3. Decision Tree</option><option value="forest">4. Random Forest</option><option value="knn">5. K-Nearest Neighbors</option><option value="svm">6. Support Vector Machine</option><option value="nb">7. Gaussian Naive Bayes</option><option value="kmeans">8. K-Means Clustering</option><option value="pca">9. Principal Component Analysis</option><option value="boost">10. Gradient Boosting</option>
+          </select></div>
+          <div class="wb-field"><label for="wbSamples">Generated observations</label><select id="wbSamples"><option value="80">80 (quick)</option><option value="120" selected>120 (recommended)</option><option value="200">200 (larger sample)</option></select></div>
+          <div class="wb-field"><label for="wbSeed">Dataset variation</label><select id="wbSeed"><option value="1">Dataset A</option><option value="2">Dataset B</option><option value="3">Dataset C</option></select></div>
+        </div>
+        <div class="wb-actions"><button class="wb-btn" id="wbTrain" type="button">Train selected model</button><button class="wb-btn secondary" id="wbNewData" type="button">Generate new dataset &amp; train</button></div>
+        <div class="wb-results">
+          <div class="wb-panel"><h4>Dataset and model output</h4><canvas id="wbCanvas" class="wb-chart" width="620" height="300" aria-label="Scatter plot of generated observations and model groups"></canvas><p class="wb-note" id="wbChartNote">The chart displays the generated two-feature dataset and the model's predicted groups or clusters.</p></div>
+          <div class="wb-panel"><h4>Held-out evaluation</h4><div class="wb-metrics" id="wbMetrics"><div class="wb-metric"><span>Status</span><strong>Ready</strong></div></div><div class="wb-predict"><div class="wb-field"><label for="wbX">Feature X</label><input id="wbX" type="number" value="1.0" step="0.1"></div><div class="wb-field"><label for="wbY">Feature Y</label><input id="wbY" type="number" value="1.0" step="0.1"></div><button class="wb-btn" id="wbPredict" type="button">Predict this case</button><div class="wb-output" id="wbOutput" aria-live="polite">Train a model, then enter feature values and select Predict.</div></div><p class="wb-status" id="wbStatus" aria-live="polite">Ready to train. The data is synthetic and intended for classroom demonstration.</p></div>
+        </div>
+        <p class="wb-note"><b>Academic note:</b> these are lightweight educational implementations of the named algorithms, not a replacement for a full scikit-learn workflow. The test split is kept separate from training. Results on synthetic data should not be treated as real-world evidence.</p>
+      </div>
+
+      <div class="artifact-grid">
+        <article class="algorithm-artifact">
+          <span class="artifact-number">01</span>
+          <div class="artifact-label">Supervised · Regression</div>
+          <h3>Linear Regression</h3>
+          <p>Models the relationship between input features and a continuous outcome by fitting the best straight line to the training data.</p>
+          <div class="lab-formula">ŷ = β₀ + β₁x</div>
+          <p><strong>Example application:</strong> predicting house prices, sales or electricity demand.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> estimate a continuous target from one or more numerical or encoded features.</li><li><b>How it works:</b> learns coefficients from labelled examples by minimizing the sum of squared prediction errors.</li><li><b>Workflow:</b> prepare data, split train/test sets, fit coefficients, inspect residuals, and evaluate on unseen data.</li><li><b>Evaluation:</b> MAE, RMSE and R². Check residual patterns and avoid extrapolating far beyond the observed range.</li><li><b>Strength / limitation:</b> simple and interpretable; a straight-line relationship may underfit nonlinear patterns.</li></ul><p><b>Mini investigation:</b> compare actual and predicted house prices and see how adding a relevant feature changes test error.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">02</span>
+          <div class="artifact-label">Supervised · Classification</div>
+          <h3>Logistic Regression</h3>
+          <p>Estimates the probability that an observation belongs to a class, then assigns a class using a selected threshold.</p>
+          <div class="lab-formula">P(y=1|x) = 1 / (1 + e⁻ᶻ)</div>
+          <p><strong>Example application:</strong> student pass/fail prediction and customer churn classification.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> classify observations and estimate class probabilities.</li><li><b>How it works:</b> calculates a weighted score and passes it through the sigmoid function to produce a probability between 0 and 1.</li><li><b>Workflow:</b> encode labels, scale/prepare features, train coefficients, choose a threshold, and inspect the confusion matrix.</li><li><b>Evaluation:</b> precision, recall, F1-score, ROC-AUC and calibration; accuracy alone can mislead on imbalanced data.</li><li><b>Strength / limitation:</b> interpretable probability model; a linear decision boundary may not fit complex relationships.</li></ul><p><b>Mini investigation:</b> change the classification threshold and observe how false positives and false negatives trade off.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">03</span>
+          <div class="artifact-label">Supervised · Classification / Regression</div>
+          <h3>Decision Tree</h3>
+          <p>Splits data into smaller groups using feature-based questions. Each branch represents a decision and each leaf gives a prediction.</p>
+          <div class="lab-formula">Choose splits that reduce impurity or prediction error.</div>
+          <p><strong>Example application:</strong> loan eligibility support and product quality classification.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> predict a class or numerical value using a sequence of feature-based rules.</li><li><b>How it works:</b> selects splits that reduce impurity (such as Gini/entropy) for classification or squared error for regression.</li><li><b>Workflow:</b> select features, grow the tree, set maximum depth/minimum leaf size, prune or tune, then test.</li><li><b>Evaluation:</b> use classification or regression metrics and compare training versus test performance.</li><li><b>Strength / limitation:</b> easy to explain visually; deep trees can overfit and small data changes can alter splits.</li></ul><p><b>Mini investigation:</b> increase tree depth and compare training score with test score to identify overfitting.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">04</span>
+          <div class="artifact-label">Supervised · Ensemble</div>
+          <h3>Random Forest</h3>
+          <p>Combines predictions from many decision trees trained on varied samples and feature subsets to improve stability.</p>
+          <div class="lab-formula">Classification: majority vote of trees</div>
+          <p><strong>Example application:</strong> defect detection, risk classification and demand estimation.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> improve predictive stability by combining multiple decision trees.</li><li><b>How it works:</b> trains trees on bootstrap samples and considers random feature subsets; outputs are averaged or voted.</li><li><b>Workflow:</b> prepare data, choose number of trees and depth, train the forest, tune settings, and evaluate.</li><li><b>Evaluation:</b> compare test metrics with a baseline; inspect feature importance cautiously and use cross-validation.</li><li><b>Strength / limitation:</b> captures nonlinear patterns and interactions; less transparent and can require more computation.</li></ul><p><b>Mini investigation:</b> compare a single decision tree with a forest on the same held-out dataset.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">05</span>
+          <div class="artifact-label">Supervised · Classification / Regression</div>
+          <h3>K-Nearest Neighbors (KNN)</h3>
+          <p>Predicts an observation using the labels or values of the closest training examples, measured with a distance function.</p>
+          <div class="lab-formula">d(x,y) = √Σ(xᵢ − yᵢ)²</div>
+          <p><strong>Example application:</strong> similarity-based classification and recommendation prototypes.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> predict a new case from the most similar labelled observations.</li><li><b>How it works:</b> computes distances (often Euclidean), selects the K nearest examples and votes or averages their targets.</li><li><b>Workflow:</b> scale features, choose K and a distance measure, fit/store training data, then predict.</li><li><b>Evaluation:</b> tune K using cross-validation and evaluate with suitable test metrics.</li><li><b>Strength / limitation:</b> intuitive and flexible; sensitive to feature scales, irrelevant variables and large datasets.</li></ul><p><b>Mini investigation:</b> compare odd and even K values and observe how the neighbourhood size changes predictions.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">06</span>
+          <div class="artifact-label">Supervised · Classification / Regression</div>
+          <h3>Support Vector Machine (SVM)</h3>
+          <p>Finds a decision boundary that separates classes with the widest possible margin; kernels can model nonlinear boundaries.</p>
+          <div class="lab-formula">Maximize margin: 2 / ||w||</div>
+          <p><strong>Example application:</strong> image classification and textile fabric defect categorization.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> find a decision boundary with a large margin between classes.</li><li><b>How it works:</b> identifies support vectors nearest the boundary; kernel functions can represent nonlinear boundaries.</li><li><b>Workflow:</b> scale features, select linear or kernel SVM, tune C and kernel parameters, then test.</li><li><b>Evaluation:</b> precision, recall, F1, confusion matrix and cross-validation.</li><li><b>Strength / limitation:</b> effective in high-dimensional spaces; parameter tuning and large datasets can be challenging.</li></ul><p><b>Mini investigation:</b> vary C to see how strongly the model penalizes classification errors.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">07</span>
+          <div class="artifact-label">Supervised · Classification</div>
+          <h3>Naive Bayes</h3>
+          <p>Uses Bayes' theorem and assumes features are conditionally independent given the class. It can be effective for simple text tasks.</p>
+          <div class="lab-formula">P(C|X) ∝ P(X|C)P(C)</div>
+          <p><strong>Example application:</strong> spam filtering, document categorization and sentiment analysis.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> estimate class probabilities using Bayes' theorem.</li><li><b>How it works:</b> combines prior class probabilities with feature likelihoods under a conditional-independence assumption.</li><li><b>Workflow:</b> encode features, estimate class priors and likelihoods, predict class probabilities, and validate.</li><li><b>Evaluation:</b> accuracy, precision, recall, F1 and probability calibration.</li><li><b>Strength / limitation:</b> fast and effective for many text tasks; correlated features can weaken the independence assumption.</li></ul><p><b>Mini investigation:</b> build a simple spam-versus-not-spam text classifier and inspect the words influencing class likelihoods.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">08</span>
+          <div class="artifact-label">Unsupervised · Clustering</div>
+          <h3>K-Means Clustering</h3>
+          <p>Groups observations into K clusters by repeatedly assigning points to the nearest centroid and updating each centroid.</p>
+          <div class="lab-formula">Minimize Σₖ Σₓ∈Cₖ ||x − μₖ||²</div>
+          <p><strong>Example application:</strong> customer segmentation and grouping similar product patterns.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> discover groups in unlabelled data.</li><li><b>How it works:</b> initializes K centroids, assigns each point to its nearest centroid, recalculates means and repeats until convergence.</li><li><b>Workflow:</b> scale features, select K, fit clusters, inspect centroids and assess cluster quality.</li><li><b>Evaluation:</b> inertia and silhouette score, alongside domain interpretation; clustering has no known target labels.</li><li><b>Strength / limitation:</b> simple and efficient; requires K in advance and can be sensitive to outliers and initialization.</li></ul><p><b>Mini investigation:</b> test several K values and compare the compactness and separation of the resulting groups.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">09</span>
+          <div class="artifact-label">Unsupervised · Dimensionality Reduction</div>
+          <h3>Principal Component Analysis (PCA)</h3>
+          <p>Transforms correlated features into fewer uncorrelated components that preserve as much data variance as possible.</p>
+          <div class="lab-formula">Find directions of maximum variance.</div>
+          <p><strong>Example application:</strong> reducing image or sensor data dimensions before modelling.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> reduce many correlated variables to a smaller set of components.</li><li><b>How it works:</b> centers (often standardizes) features, calculates covariance structure, and finds eigenvectors with the greatest variance.</li><li><b>Workflow:</b> clean and scale data, fit PCA on training data only, select components, transform data and evaluate downstream models.</li><li><b>Evaluation:</b> explained-variance ratio and cumulative explained variance; also inspect whether useful information is lost.</li><li><b>Strength / limitation:</b> helps visualization and compression; components can be difficult to interpret and scaling matters.</li></ul><p><b>Mini investigation:</b> plot cumulative explained variance to decide how many components retain a chosen share of variation.</p></details>
+        </article>
+        <article class="algorithm-artifact">
+          <span class="artifact-number">10</span>
+          <div class="artifact-label">Supervised · Ensemble</div>
+          <h3>Gradient Boosting</h3>
+          <p>Builds a sequence of small predictive models, where each new model focuses on reducing the errors made by the previous ensemble.</p>
+          <div class="lab-formula">Fₘ(x) = Fₘ₋₁(x) + ηhₘ(x)</div>
+          <p><strong>Example application:</strong> sales forecasting, tabular-data prediction and risk scoring.</p>
+                  <details class="artifact-details"><summary>Explore the digital artifact</summary><ul><li><b>Objective:</b> create a strong predictor by combining several weak or modest learners sequentially.</li><li><b>How it works:</b> each new learner is fitted to reduce the remaining loss, with a learning rate controlling its contribution.</li><li><b>Workflow:</b> choose a loss function, number/depth of learners and learning rate; train, validate and tune early stopping.</li><li><b>Evaluation:</b> compare test metrics with a baseline and use cross-validation; monitor the gap between training and test performance.</li><li><b>Strength / limitation:</b> powerful for structured/tabular data; can overfit noisy data and needs careful tuning.</li></ul><p><b>Mini investigation:</b> compare a small learning rate with a larger one while changing the number of boosting stages.</p></details>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
@@ -309,6 +460,38 @@
   </section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> Tehseen BiBi · Built with curiosity and a passion for learning.</div></footer>
+<script>
+(function(){
+ const $=id=>document.getElementById(id); const canvas=$('wbCanvas'),ctx=canvas.getContext('2d'); let data=[],model=null,kind='';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function makeData(){const n=+$('wbSamples').value,seed=+$('wbSeed').value;let z=seed*17+9;const rnd=()=>{z=(z*9301+49297)%233280;return z/233280};data=[];for(let i=0;i<n;i++){let x=(rnd()*6-3)+(seed-2)*.22,y=(rnd()*6-3)+(2-seed)*.16;let score=x*.85+y*.72+Math.sin(x*1.4)*.35+(rnd()-.5)*1.5;data.push({x,y,c:score>0?1:0,t:2.1*x-1.35*y+0.55+(rnd()-.5)*1.3});} }
+ function split(){let a=data.map((d,i)=>({...d,i}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}let cut=Math.max(10,Math.floor(a.length*.75));return [a.slice(0,cut),a.slice(cut)]}
+ const sigmoid=x=>1/(1+Math.exp(-clamp(x,-30,30)));
+ function fitLinear(tr){let A=Array.from({length:3},()=>[0,0,0,0]);for(const d of tr){let v=[1,d.x,d.y];for(let i=0;i<3;i++){for(let j=0;j<3;j++)A[i][j]+=v[i]*v[j];A[i][3]+=v[i]*d.t}}for(let i=0;i<3;i++){let q=A[i][i]||1;for(let j=i;j<4;j++)A[i][j]/=q;for(let k=0;k<3;k++)if(k!==i){let f=A[k][i];for(let j=i;j<4;j++)A[k][j]-=f*A[i][j]}}return {w:A.map(r=>r[3]),pred:(x,y)=>A[0][3]+A[1][3]*x+A[2][3]*y}}
+ function fitLog(tr){let w=[0,0,0];for(let it=0;it<900;it++){let g=[0,0,0];for(let d of tr){let e=sigmoid(w[0]+w[1]*d.x+w[2]*d.y)-d.c;g[0]+=e;g[1]+=e*d.x;g[2]+=e*d.y}for(let j=0;j<3;j++)w[j]-=.12*g[j]/tr.length}return {pred:(x,y)=>sigmoid(w[0]+w[1]*x+w[2]*y)>=.5?1:0,prob:(x,y)=>sigmoid(w[0]+w[1]*x+w[2]*y)}}
+ function gini(rows){if(!rows.length)return 0;let p=rows.filter(d=>d.c===1).length/rows.length;return 2*p*(1-p)}
+ function stump(rows, target='c'){let best=null,base=gini(rows);for(let f of ['x','y']){let vals=[...new Set(rows.map(d=>d[f]))].sort((a,b)=>a-b);for(let k=1;k<vals.length;k+=Math.max(1,Math.floor(vals.length/12))){let t=(vals[k-1]+vals[k])/2,L=rows.filter(d=>d[f]<=t),R=rows.filter(d=>d[f]>t);if(!L.length||!R.length)continue;let gain=base-(L.length*gini(L)+R.length*gini(R))/rows.length;if(!best||gain>best.gain)best={f,t,L:L.filter(d=>d.c===1).length/L.length>=.5?1:0,R:R.filter(d=>d.c===1).length/R.length>=.5?1:0,gain}}}return best||{f:'x',t:0,L:0,R:1,gain:0}}
+ function tree(rows,depth=0,max=3){if(depth>=max||rows.length<8||gini(rows)<.01)return {leaf:rows.filter(d=>d.c===1).length>=rows.length/2?1:0};let s=stump(rows);return {f:s.f,t:s.t,L:s.L,R:s.R,left:tree(rows.filter(d=>d[s.f]<=s.t),depth+1,max),right:tree(rows.filter(d=>d[s.f]>s.t),depth+1,max)}}
+ function pt(node,x,y){while(node.left){node=node[node.f==='x'?(x<=node.t?'left':'right'):(y<=node.t?'left':'right')]}return node.leaf}
+ function fitTree(tr){let t=tree(tr);return {pred:(x,y)=>pt(t,x,y)}}
+ function fitForest(tr){let ts=[];for(let b=0;b<17;b++){let sample=Array.from({length:tr.length},()=>tr[Math.floor(Math.random()*tr.length)]);ts.push(tree(sample,0,3))}return {pred:(x,y)=>ts.reduce((s,t)=>s+pt(t,x,y),0)>=ts.length/2?1:0}}
+ function fitKnn(tr){return {pred:(x,y)=>{let near=tr.map(d=>({d,dist:(d.x-x)**2+(d.y-y)**2})).sort((a,b)=>a.dist-b.dist).slice(0,5);return near.reduce((s,o)=>s+o.d.c,0)>=3?1:0}}}
+ function fitSvm(tr){let w=[0,0,0],lr=.025,epochs=100;for(let e=0;e<epochs;e++){for(let d of tr){let yy=d.c?1:-1,margin=yy*(w[0]+w[1]*d.x+w[2]*d.y);w[0]*=.999;w[1]*=.999;w[2]*=.999;if(margin<1){w[0]+=lr*yy;w[1]+=lr*yy*d.x;w[2]+=lr*yy*d.y}}}return {pred:(x,y)=>w[0]+w[1]*x+w[2]*y>=0?1:0}}
+ function fitNB(tr){let stats=[0,1].map(c=>{let a=tr.filter(d=>d.c===c),mx=a.reduce((s,d)=>s+d.x,0)/a.length,my=a.reduce((s,d)=>s+d.y,0)/a.length;return {p:a.length/tr.length,mx,my,vx:a.reduce((s,d)=>s+(d.x-mx)**2,0)/a.length+.05,vy:a.reduce((s,d)=>s+(d.y-my)**2,0)/a.length+.05}});return {prob:(x,y)=>{let q=stats.map(s=>Math.log(s.p)-.5*Math.log(s.vx*s.vy)-((x-s.mx)**2/s.vx+(y-s.my)**2/s.vy)/2);return sigmoid(q[1]-q[0])},pred:(x,y)=>{let q=stats.map(s=>Math.log(s.p)-.5*Math.log(s.vx*s.vy)-((x-s.mx)**2/s.vx+(y-s.my)**2/s.vy)/2);return q[1]>q[0]?1:0}}}
+ function fitKmeans(tr){let cs=[{x:-1.5,y:-1},{x:1.5,y:1}];for(let it=0;it<30;it++){let groups=[[],[]];for(let d of tr){let k=cs.map(c=>(d.x-c.x)**2+(d.y-c.y)**2).indexOf(Math.min(...cs.map(c=>(d.x-c.x)**2+(d.y-c.y)**2)));groups[k].push(d)}groups.forEach((g,i)=>{if(g.length)cs[i]={x:g.reduce((s,d)=>s+d.x,0)/g.length,y:g.reduce((s,d)=>s+d.y,0)/g.length}})}return {centers:cs,pred:(x,y)=>cs.map(c=>(x-c.x)**2+(y-c.y)**2).indexOf(Math.min(...cs.map(c=>(x-c.x)**2+(y-c.y)**2)))}}
+ function fitPca(tr){let mx=tr.reduce((s,d)=>s+d.x,0)/tr.length,my=tr.reduce((s,d)=>s+d.y,0)/tr.length,a=0,b=0,c=0;tr.forEach(d=>{a+=(d.x-mx)**2;b+=(d.x-mx)*(d.y-my);c+=(d.y-my)**2});a/=tr.length;b/=tr.length;c/=tr.length;let l1=(a+c+Math.sqrt((a-c)**2+4*b*b))/2,l2=(a+c-Math.sqrt((a-c)**2+4*b*b))/2,vx=b,vy=l1-a;if(Math.abs(vx)+Math.abs(vy)<1e-8){vx=1;vy=0}let norm=Math.hypot(vx,vy);vx/=norm;vy/=norm;return {mx,my,vx,vy,ratio:l1/(l1+l2||1),pred:(x,y)=>({pc1:(x-mx)*vx+(y-my)*vy,pc2:-(x-mx)*vy+(y-my)*vx})}}
+ function fitBoost(tr){let base=tr.reduce((s,d)=>s+d.c,0)/tr.length,models=[],rate=.65;let scores=tr.map(()=>base);for(let k=0;k<18;k++){let residual=tr.map((d,i)=>({...d,c:scores[i]>=.5?0:1}));let st=stump(residual);let l=tr.filter(d=>d[st.f]<=st.t),r=tr.filter(d=>d[st.f]>st.t);let ml=l.reduce((s,d)=>s+(d.c-base),0)/(l.length||1),mr=r.reduce((s,d)=>s+(d.c-base),0)/(r.length||1);let m={f:st.f,t:st.t,ml,mr};models.push(m);tr.forEach((d,i)=>scores[i]+=rate*(d[st.f]<=st.t?ml:mr))}return {pred:(x,y)=>{let s=base;models.forEach(m=>s+=rate*( (m.f==='x'?x:y)<=m.t?m.ml:m.mr));return s>=.5?1:0}}}
+ function metrics(pred,te,reg=false){if(reg){let mse=te.reduce((s,d)=>s+(pred(d.x,d.y)-d.t)**2,0)/te.length;return [['Test RMSE',Math.sqrt(mse).toFixed(3)],['Test MAE',(te.reduce((s,d)=>s+Math.abs(pred(d.x,d.y)-d.t),0)/te.length).toFixed(3)],['Test cases',te.length],['Task','Regression']]}let tp=0,tn=0,fp=0,fn=0;te.forEach(d=>{let p=pred(d.x,d.y);if(p&&d.c)tp++;else if(!p&&!d.c)tn++;else if(p)fp++;else fn++});let acc=(tp+tn)/te.length,precision=tp/(tp+fp||1),recall=tp/(tp+fn||1);return [['Test accuracy',(acc*100).toFixed(1)+'%'],['Precision',(precision*100).toFixed(1)+'%'],['Recall',(recall*100).toFixed(1)+'%'],['F1-score',(2*precision*recall/(precision+recall||1)*100).toFixed(1)+'%']]}
+ function draw(te){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#091222';ctx.fillRect(0,0,canvas.width,canvas.height);let pad=28, sx=x=>pad+(x+3.6)/7.2*(canvas.width-2*pad),sy=y=>canvas.height-pad-(y+3.6)/7.2*(canvas.height-2*pad);ctx.strokeStyle='#263954';ctx.lineWidth=1;for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(sx(i),pad);ctx.lineTo(sx(i),canvas.height-pad);ctx.stroke();ctx.beginPath();ctx.moveTo(pad,sy(i));ctx.lineTo(canvas.width-pad,sy(i));ctx.stroke()}te.forEach(d=>{let v=kind==='kmeans'?model.pred(d.x,d.y):kind==='pca'?d.c:kind==='linear'? (model.pred(d.x,d.y)>d.t?1:0):model.pred(d.x,d.y);ctx.beginPath();ctx.arc(sx(d.x),sy(d.y),4,0,Math.PI*2);ctx.fillStyle=v===0?'#55b8d8':'#f2ad62';ctx.fill()});if(kind==='kmeans'&&model.centers){model.centers.forEach(c=>{ctx.beginPath();ctx.arc(sx(c.x),sy(c.y),9,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()})}ctx.fillStyle='#aebed3';ctx.font='11px sans-serif';ctx.fillText('Feature X',canvas.width/2-22,canvas.height-5);ctx.save();ctx.translate(12,canvas.height/2+20);ctx.rotate(-Math.PI/2);ctx.fillText('Feature Y',0,0);ctx.restore()}
+ function train(){let [tr,te]=split();kind=$('wbModel').value;const names={linear:'Linear Regression',logistic:'Logistic Regression',tree:'Decision Tree',forest:'Random Forest',knn:'K-Nearest Neighbors',svm:'Support Vector Machine',nb:'Gaussian Naive Bayes',kmeans:'K-Means Clustering',pca:'Principal Component Analysis',boost:'Gradient Boosting'};try{if(kind==='linear')model=fitLinear(tr);else if(kind==='logistic')model=fitLog(tr);else if(kind==='tree')model=fitTree(tr);else if(kind==='forest')model=fitForest(tr);else if(kind==='knn')model=fitKnn(tr);else if(kind==='svm')model=fitSvm(tr);else if(kind==='nb')model=fitNB(tr);else if(kind==='kmeans')model=fitKmeans(tr);else if(kind==='pca')model=fitPca(tr);else model=fitBoost(tr);
+ let m;if(kind==='linear')m=metrics(model.pred,te,true);else if(kind==='kmeans'){let inertia=te.reduce((s,d)=>{let c=model.centers[model.pred(d.x,d.y)];return s+(d.x-c.x)**2+(d.y-c.y)**2},0);m=[['Test inertia',inertia.toFixed(2)],['Clusters',2],['Test cases',te.length],['Task','Unsupervised']]}else if(kind==='pca')m=[['PC1 variance',(model.ratio*100).toFixed(1)+'%'],['Components',2],['Training cases',tr.length],['Task','Dimensionality reduction']];else m=metrics(model.pred,te,false);
+ $('wbMetrics').innerHTML=m.map(a=>'<div class="wb-metric"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('');draw(te);$('wbStatus').textContent=names[kind]+' trained successfully using '+tr.length+' training and '+te.length+' test observations. Evaluation uses held-out test observations.';$('wbOutput').textContent='Model trained. Enter Feature X and Feature Y, then predict.';$('wbChartNote').textContent=kind==='kmeans'?'Points are coloured by assigned cluster; white rings mark learned centroids.':kind==='pca'?'Points are coloured by their original generated class; the variance metric describes the first principal component.':'Points are coloured by predicted class on the held-out observations (orange = class 1, blue = class 0).';
+ }catch(e){$('wbStatus').textContent='Training could not complete: '+e.message}}
+ function predict(){if(!model){$('wbOutput').textContent='Please train a model first.';return}let x=Number($('wbX').value),y=Number($('wbY').value);if(!Number.isFinite(x)||!Number.isFinite(y)){ $('wbOutput').textContent='Please enter valid numeric values for both features.';return}let out;if(kind==='linear')out='Estimated continuous value: '+model.pred(x,y).toFixed(3);else if(kind==='kmeans')out='Assigned cluster: '+(model.pred(x,y)+1);else if(kind==='pca'){let r=model.pred(x,y);out='Principal component scores — PC1: '+r.pc1.toFixed(3)+', PC2: '+r.pc2.toFixed(3)}else{out='Predicted class: '+(model.pred(x,y)===1?'Class 1':'Class 0');if(model.prob)out+=' · Estimated probability of Class 1: '+(model.prob(x,y)*100).toFixed(1)+'%'}$('wbOutput').textContent=out}
+ $('wbTrain').addEventListener('click',train);$('wbNewData').addEventListener('click',()=>{makeData();train()});$('wbModel').addEventListener('change',()=>{if(data.length)train()});$('wbSamples').addEventListener('change',()=>{makeData();train()});$('wbSeed').addEventListener('change',()=>{makeData();train()});$('wbPredict').addEventListener('click',predict);makeData();train();
+})();
+</script>
+
 <script>
 
   // Interactive MATH 461 lab. Both algorithms below are implemented in JavaScript.
